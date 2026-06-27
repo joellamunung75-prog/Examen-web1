@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>École Saint-Jean · Accueil</title>
+    <!-- Google Font & Font Awesome for icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8faff;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            padding: 16px 0;
+            border-bottom: 1px solid #e9edf4;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: #2d6a4f;
+        }
+
+        .logo h1 {
+            font-weight: 700;
+            font-size: 1.8rem;
+            letter-spacing: -0.5px;
+            color: #0b2b26;
+        }
+
+        .logo span {
+            font-weight: 400;
+            color: #2d6a4f;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #1e293b;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: #2d6a4f;
+        }
+
+        nav a i {
+            margin-right: 6px;
+        }
+
+        .btn-cta {
+            background: #2d6a4f;
+            color: white !important;
+            padding: 8px 20px;
+            border-radius: 40px;
+            transition: background 0.2s;
+        }
+
+        .btn-cta:hover {
+            background: #1b4d3a;
+        }
+
+        /* ===== CAROUSEL ===== */
+        .carousel-section {
+            margin: 40px 0 30px;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px -12px rgba(0, 32, 16, 0.15);
+            background: #ffffff;
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 7;
+            min-height: 240px;
+            background: #eef4ed;
+        }
+
+        .carousel-track {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: transform;
+        }
+
+        .carousel-slide {
+            flex: 0 0 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: white;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        /* overlay pour lisibilité */
+        .carousel-slide::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 20, 10, 0.25);
+            z-index: 1;
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 20px;
+            max-width: 700px;
+            backdrop-filter: blur(2px);
+        }
+
+        .slide-content h2 {
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .slide-content p {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            opacity: 0.95;
+            font-weight: 400;
+        }
+
+        /* carousel buttons */
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.85);
+            border: none;
+            width: 48px;
+            height: 48px;
+            border-radius: 60px;
+            font-size: 1.6rem;
+            color: #1e293b;
+            cursor: pointer;
+            z-index: 10;
+            transition: 0.2s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-btn:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .carousel-btn.prev {
+            left: 18px;
+        }
+
+        .carousel-btn.next {
+            right: 18px;
+        }
+
+        /* indicateurs (dots) */
+        .carousel-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.5);
+            border: none;
+            cursor: pointer;
+            transition: all 0.25s;
+            padding: 0;
+        }
+
+        .indicator.active {
+            background: white;
+            width: 32px;
+        }
+
+        .indicator:hover {
+            background: rgba(255,255,255,0.85);
+        }
+
+        /* ===== WELCOME + CARDS ===== */
+        .welcome {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 50px 0 30px;
+            align-items: center;
+        }
+
+        .welcome-text h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #0b2b26;
+            margin-bottom: 16px;
+        }
+
+        .welcome-text p {
+            color: #334155;
+            margin-bottom: 16px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 22px 18px;
+            border-radius: 24px;
+            box-shadow: 0 8px 24px rgba(0, 20, 10, 0.04);
+            transition: transform 0.2s;
+            border: 1px solid #eef3f0;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            border-color: #2d6a4f;
+        }
+
+        .feature-card i {
+            font-size: 2rem;
+            color: #2d6a4f;
+            margin-bottom: 10px;
+        }
+
+        .feature-card h3 {
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
+
+        .feature-card p {
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            margin-top: 60px;
+            background: #0b2b26;
+            color: #d0ddd7;
+            padding: 32px 0;
+            border-radius: 32px 32px 0 0;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-inner h4 {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .footer-inner a {
+            color: #b2cdc0;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-inner a:hover {
+            color: white;
+        }
+
+        .footer-inner p {
+            margin-bottom: 6px;
+        }
+
+        .socials i {
+            font-size: 1.4rem;
+            margin-right: 12px;
+        }
+
+        .copyright {
+            margin-top: 24px;
+            border-top: 1px solid #234f42;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .welcome {
+                grid-template-columns: 1fr;
+            }
+
+            .carousel-container {
+                aspect-ratio: 16 / 9;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .header-inner {
+                flex-direction: column;
+                gap: 16px;
+            }
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 16px 24px;
+            }
+            .carousel-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .carousel-container {
+                aspect-ratio: 4 / 3;
+            }
+            .carousel-btn.prev {
+                left: 8px;
+            }
+            .carousel-btn.next {
+                right: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-inner">
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <h1>École <span>Saint-Jean</span></h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#accueil"><i class="fas fa-home"></i> Accueil</a></li>
+                <li><a href="#ecole"><i class="fas fa-school"></i> École</a></li>
+                <li><a href="#agenda"><i class="fas fa-calendar-alt"></i> Agenda</a></li>
+                <li><a href="#inscription" class="btn-cta"><i class="fas fa-user-plus"></i> Inscription</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- CAROUSEL (boucle d'images) -->
+    <section class="carousel-section" id="accueil">
+        <div class="carousel-container" id="carousel">
+            <div class="carousel-track" id="carouselTrack">
+                <!-- Les slides sont injectées par JS -->
+            </div>
+
+            <!-- boutons précédent / suivant -->
+            <button class="carousel-btn prev" id="prevBtn" aria-label="Précédent"><i class="fas fa-chevron-left"></i></button>
+            <button class="carousel-btn next" id="nextBtn" aria-label="Suivant"><i class="fas fa-chevron-right"></i></button>
+
+            <!-- indicateurs (dots) -->
+            <div class="carousel-indicators" id="indicatorsContainer"></div>
+        </div>
+    </section>
+
+    <!-- Welcome + features -->
+    <section class="welcome" id="ecole">
+        <div class="welcome-text">
+            <h2>Bienvenue à l'École Saint-Jean</h2>
+            <p>Un environnement d'apprentissage dynamique où chaque élève est encouragé à s'épanouir. Notre pédagogie allie excellence académique et développement personnel.</p>
+            <p><i class="fas fa-arrow-right" style="color: #2d6a4f;"></i> Découvrez nos programmes, nos activités et notre communauté.</p>
+        </div>
+        <div class="feature-grid">
+            <a href="#communautes" class="feature-card">
+                <i class="fas fa-users"></i>
+                <h3>Communauté</h3>
+                <p>Élèves, enseignants et parents unis pour la réussite.</p>
+            </a>
+            <a href="#programme" class="feature-card">
+                <i class="fas fa-book-open"></i>
+                <h3>Programme</h3>
+                <p>Parcours scolaire innovant et projets interdisciplinaires.</p>
+            </a>
+            <a href="#activites" class="feature-card">
+                <i class="fas fa-futbol"></i>
+                <h3>Activités</h3>
+                <p>Sport, arts, sciences : plus de 20 clubs disponibles.</p>
+            </a>
+            <a href="#bien-etre" class="feature-card">
+                <i class="fas fa-hand-holding-heart"></i>
+                <h3>Bien-être</h3>
+                <p>Suivi personnalisé et écoute pour chaque enfant.</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- Section Agenda (exemple) -->
+    <section id="agenda" style="margin: 50px 0; padding: 30px; background: white; border-radius: 24px; border: 1px solid #eef3f0;">
+        <h2 style="color: #0b2b26; margin-bottom: 20px;"><i class="fas fa-calendar-alt" style="color: #2d6a4f;"></i> Agenda scolaire</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+            <div style="background: #f8faff; padding: 16px; border-radius: 16px;">
+                <strong>15 Mars 2026</strong>
+                <p>Portes ouvertes de l'école</p>
+            </div>
+            <div style="background: #f8faff; padding: 16px; border-radius: 16px;">
+                <strong>22 Mars 2026</strong>
+                <p>Conseil de classe du 2ème trimestre</p>
+            </div>
+            <div style="background: #f8faff; padding: 16px; border-radius: 16px;">
+                <strong>5 Avril 2026</strong>
+                <p>Départ des vacances de printemps</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Inscription (exemple) -->
+    <section id="inscription" style="margin: 50px 0; padding: 30px; background: white; border-radius: 24px; border: 1px solid #eef3f0;">
+        <h2 style="color: #0b2b26; margin-bottom: 20px;"><i class="fas fa-user-plus" style="color: #2d6a4f;"></i> Inscriptions</h2>
+        <p style="margin-bottom: 20px;">Les inscriptions pour l'année scolaire 2026-2027 sont ouvertes. Téléchargez le dossier d'inscription ou contactez-nous pour plus d'informations.</p>
+        <a href="#" style="background: #2d6a4f; color: white; padding: 12px 28px; border-radius: 40px; text-decoration: none; display: inline-block; font-weight: 600;">
+            <i class="fas fa-download"></i> Télécharger le dossier
+        </a>
+        <a href="#" style="background: #eef3f0; color: #1e293b; padding: 12px 28px; border-radius: 40px; text-decoration: none; display: inline-block; font-weight: 600; margin-left: 12px;">
+            <i class="fas fa-phone-alt"></i> Nous contacter
+        </a>
+    </section>
+
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-inner">
+            <div>
+                <h4>École Saint-Jean</h4>
+                <p><i class="fas fa-map-pin"></i> 12 rue des Écoles, 75000 Paris</p>
+                <p><i class="fas fa-phone-alt"></i> +33 1 23 45 67 89</p>
+                <p><i class="fas fa-envelope"></i> contact@saintjean.fr</p>
+            </div>
+            <div>
+                <h4>Liens rapides</h4>
+                <p><a href="#espace-parents">Espace parents</a></p>
+                <p><a href="#cantine">Cantine & périscolaire</a></p>
+                <p><a href="#documents">Documents administratifs</a></p>
+            </div>
+            <div class="socials">
+                <h4>Suivez-nous</h4>
+                <a href="#facebook"><i class="fab fa-facebook"></i></a>
+                <a href="#instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#youtube"><i class="fab fa-youtube"></i></a>
+                <a href="#linkedin"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 École Saint-Jean · Tous droits réservés
+        </div>
+    </div>
+</footer>
+
+<script>
+    (function() {
+        // ----- DONNÉES DES SLIDES (images en boucle) -----
+        const slidesData = [
+            {
+                title: '📚 Rentrée 2026',
+                description: 'Une année placée sous le signe de la créativité',
+                bg: 'linear-gradient(135deg, #1a4d3a, #2a6d4f)',
+                image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&h=400&fit=crop&crop=center&auto=format'
+            },
+            {
+                title: '🌿 Jardin pédagogique',
+                description: 'Apprendre en pleine nature, projet éco-citoyen',
+                bg: 'linear-gradient(135deg, #2b5a3a, #4b7a5a)',
+                image: 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=800&h=400&fit=crop&crop=center&auto=format'
+            },
+            {
+                title: '⚽ Tournoi sportif',
+                description: 'Esprit d’équipe et dépassement de soi',
+                bg: 'linear-gradient(135deg, #1e3a5f, #3b5f8a)',
+                image: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=800&h=400&fit=crop&crop=center&auto=format'
+            },
+            {
+                title: '🎨 Atelier d’art',
+                description: 'Exposition des talents de nos élèves',
+                bg: 'linear-gradient(135deg, #5f3a1e, #8a5f3b)',
+                image: 'https://images.unsplash.com/photo-1543610892-0b1f7e6d8ac1?w=800&h=400&fit=crop&crop=center&auto=format'
+            }
+        ];
+
+        // ----- RÉFÉRENCES DOM -----
+        const track = document.getElementById('carouselTrack');
+        const indicatorsContainer = document.getElementById('indicatorsContainer');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        let currentIndex = 0;
+        let autoPlayInterval = null;
+        const AUTO_PLAY_DELAY = 4000;
+
+        // ----- CONSTRUIRE LES SLIDES & INDICATEURS -----
+        function buildCarousel() {
+            track.innerHTML = '';
+            indicatorsContainer.innerHTML = '';
+
+            slidesData.forEach((slide, index) => {
+                const slideDiv = document.createElement('div');
+                slideDiv.className = 'carousel-slide';
+                slideDiv.style.backgroundImage = `url(${slide.image})`;
+                slideDiv.style.backgroundSize = 'cover';
+                slideDiv.style.backgroundPosition = 'center';
+                slideDiv.innerHTML = `
+                    <div class="slide-content">
+                        <h2>${slide.title}</h2>
+                        <p>${slide.description}</p>
+                    </div>
+                `;
+                track.appendChild(slideDiv);
+
+                const dot = document.createElement('button');
+                dot.className = 'indicator';
+                dot.setAttribute('data-index', index);
+                dot.setAttribute('aria-label', `Slide ${index + 1}`);
+                dot.addEventListener('click', () => {
+                    goToSlide(index);
+                    resetAutoPlay();
+                });
+                indicatorsContainer.appendChild(dot);
+            });
+
+            updateCarousel();
+        }
+
+        // ----- MISE À JOUR CAROUSEL -----
+        function updateCarousel() {
+            const totalSlides = slidesData.length;
+            if (totalSlides === 0) return;
+
+            track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+            const indicators = indicatorsContainer.querySelectorAll('.indicator');
+            indicators.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentIndex);
+            });
+        }
+
+        // ----- NAVIGATION -----
+        function goToSlide(index) {
+            const total = slidesData.length;
+            currentIndex = (index % total + total) % total;
+            updateCarousel();
+        }
+
+        function nextSlide() {
+            goToSlide(currentIndex + 1);
+        }
+
+        function prevSlide() {
+            goToSlide(currentIndex - 1);
+        }
+
+        // ----- AUTO-PLAY -----
+        function startAutoPlay() {
+            if (autoPlayInterval) clearInterval(autoPlayInterval);
+            autoPlayInterval = setInterval(() => {
+                nextSlide();
+            }, AUTO_PLAY_DELAY);
+        }
+
+        function resetAutoPlay() {
+            if (autoPlayInterval) {
+                clearInterval(autoPlayInterval);
+                startAutoPlay();
+            }
+        }
+
+        // ----- ÉVÉNEMENTS -----
+        prevBtn.addEventListener('click', () => {
+            prevSlide();
+            resetAutoPlay();
+        });
+
+        nextBtn.addEventListener('click', () => {
+            nextSlide();
+            resetAutoPlay();
+        });
+
+        const carouselContainer = document.getElementById('carousel');
+        carouselContainer.addEventListener('mouseenter', () => {
+            if (autoPlayInterval) clearInterval(autoPlayInterval);
+        });
+        carouselContainer.addEventListener('mouseleave', () => {
+            startAutoPlay();
+        });
+
+        // ----- INIT -----
+        buildCarousel();
+        const firstDot = indicatorsContainer.querySelector('.indicator');
+        if (firstDot) firstDot.classList.add('active');
+        startAutoPlay();
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                if (autoPlayInterval) clearInterval(autoPlayInterval);
+            } else {
+                startAutoPlay();
+            }
+        });
+
+    })();
+</script>
+
+</body>
+</html>
